@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pink: #f7c6d9;
+  --color-pink-soft: #fde7ef;
+  --color-pink-deep: #e98fb3;
+  --color-rose: #d9668f;
+  --color-lavender: #dccff5;
+  --color-lavender-deep: #b9a4e6;
+  --color-mint: #cfefe3;
+  --color-mint-deep: #8fd3b9;
+  --color-peach: #ffd9c2;
+  --color-cream: #fff8f0;
+  --color-plum: #4a2340;
+  --color-plum-soft: #7a4f6c;
+  --color-gold: #c9a66b;
+  --color-gold-soft: #e7d3ac;
+  --color-danger: #b8325a;
+
+  --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-script: var(--font-pinyon), "Pinyon Script", cursive;
+  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
+
+  --shadow-soft: 0 10px 30px -12px rgb(74 35 64 / 0.22);
+  --shadow-lift: 0 22px 40px -16px rgb(74 35 64 / 0.32);
+  --radius-blob: 2rem;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-plum);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: 0.005em;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-pink);
+  color: var(--color-plum);
+}
+
+/* Visible, pretty focus everywhere */
+:focus-visible {
+  outline: 3px solid var(--color-rose);
+  outline-offset: 3px;
+  border-radius: 0.6rem;
+}
+
+@layer base {
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+}
+
+/* ---------- decorative utilities ---------- */
+
+/* scalloped bottom edge */
+.scallop-bottom {
+  --s: 18px;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--s)) no-repeat,
+    radial-gradient(calc(var(--s) * 1.02) at 50% 0, #000 98%, #0000) bottom / calc(2 * var(--s)) var(--s) repeat-x;
+}
+
+/* scalloped top edge */
+.scallop-top {
+  --s: 18px;
+  mask:
+    linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--s)) no-repeat,
+    radial-gradient(calc(var(--s) * 1.02) at 50% 100%, #000 98%, #0000) top / calc(2 * var(--s)) var(--s) repeat-x;
+}
+
+/* thin gold double rule */
+.gold-rule {
+  height: 6px;
+  background:
+    linear-gradient(var(--color-gold), var(--color-gold)) top / 100% 1px no-repeat,
+    linear-gradient(var(--color-gold), var(--color-gold)) bottom / 100% 1px no-repeat;
+  opacity: 0.7;
+}
+
+/* pearl trim: a row of little pearls */
+.pearl-trim {
+  height: 10px;
+  background-image: radial-gradient(circle at 50% 50%, #fff 0 2px, #f4e9f0 2.5px 4px, transparent 4.5px);
+  background-size: 12px 10px;
+  background-repeat: repeat-x;
+  filter: drop-shadow(0 1px 0 rgb(201 166 107 / 0.5));
+}
+
+/* lace dots background */
+.lace-bg {
+  background-color: var(--color-pink-soft);
+  background-image:
+    radial-gradient(circle at 10px 10px, rgb(255 255 255 / 0.8) 2px, transparent 2.5px),
+    radial-gradient(circle at 0 0, rgb(255 255 255 / 0.5) 1.5px, transparent 2px);
+  background-size: 20px 20px, 20px 20px;
+}
+
+.card-frame {
+  background: #fff;
+  border: 1px solid rgb(201 166 107 / 0.45);
+  box-shadow: var(--shadow-soft), inset 0 0 0 4px #fff, inset 0 0 0 5px rgb(247 198 217 / 0.8);
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #f9d3e2, var(--color-pink-deep));
+  color: var(--color-plum);
+  box-shadow: 0 6px 16px -6px rgb(217 102 143 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.7);
+}
+.btn-primary:hover {
+  filter: brightness(1.04) saturate(1.05);
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+
+/* ---------- ambient keyframes ---------- */
+@keyframes drift {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50%  { transform: translate3d(18px, -26px, 0) rotate(8deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+@keyframes fall {
+  0%   { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.85; }
+  100% { transform: translate3d(var(--sway, 40px), 110vh, 0) rotate(var(--spin, 300deg)); opacity: 0; }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  50%      { opacity: 1; transform: scale(1) rotate(45deg); }
+}
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes tail {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(10deg); }
+}
+@keyframes paw {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-14deg); }
+}
+@keyframes yarn {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  50% { transform: translateX(-6px) rotate(-30deg); }
+}
+@keyframes breathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.04); }
+}
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+.anim-drift { animation: drift var(--dur, 22s) ease-in-out infinite; }
+.anim-fall { animation: fall var(--dur, 14s) linear infinite; }
+.anim-twinkle { animation: twinkle var(--dur, 3s) ease-in-out infinite; }
+.anim-tail { animation: tail 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 0% 100%; }
+.anim-paw { animation: paw 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 80% 10%; }
+.anim-yarn { animation: yarn 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.anim-breathe { animation: breathe 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.anim-blink { animation: blink 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.anim-marquee { animation: marquee 30s linear infinite; }
+
+.skeleton {
+  background: linear-gradient(90deg, #fbe9f1 0px, #fff4f8 80px, #fbe9f1 160px);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+/* ---------- reduced motion: turn everything off ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .anim-fall, .anim-twinkle, .anim-drift, .fx-layer { display: none !important; }
+}
