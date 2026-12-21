@@ -39,7 +39,7 @@ export function CustomOrderForm() {
   };
 
   return (
-    <section id="custom" aria-labelledby="custom-title" className="polka polka-plum relative z-10 my-10 scroll-mt-24 py-12 sm:py-16">
+    <section id="custom" aria-labelledby="custom-title" className="polka polka-band relative z-10 my-10 scroll-mt-24 py-12 sm:py-16">
       <div className="mx-auto max-w-6xl px-3 sm:px-5">
       <FadeUp className="relative overflow-hidden rounded-[2.5rem] bg-white p-1.5 shadow-[var(--shadow-lift)]">
         <div className="grid gap-6 rounded-[2.2rem] bg-white p-5 ring-1 ring-gold/40 sm:p-8 md:grid-cols-[1fr_1.2fr]">

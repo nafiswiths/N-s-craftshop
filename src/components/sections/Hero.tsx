@@ -9,11 +9,6 @@ export function Hero() {
   const rise = (d: number) => (reduce ? {} : { initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { delay: d, duration: 0.7, ease: [0.22, 1, 0.36, 1] as const } });
   return (
     <section aria-labelledby="hero-title" className="relative z-10 mx-auto grid max-w-6xl items-center gap-8 px-5 pb-6 pt-6 md:grid-cols-[1.1fr_1fr] md:pt-12">
-      {/* soft polka layer behind the text and the cameo, full width, fading out at the edges */}
-      <div
-        aria-hidden="true"
-        className="polka polka-soft pointer-events-none absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2 [mask-image:linear-gradient(to_bottom,transparent,#000_12%,#000_80%,transparent)]"
-      />
       <div className="order-2 text-center md:order-1 md:text-left">
         <motion.p {...rise(0.05)} className="font-script text-3xl text-rose sm:text-4xl">handmade with love in Chattogram</motion.p>
         <motion.h1 {...rise(0.15)} id="hero-title" className="mt-1 text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
@@ -43,6 +38,11 @@ export function Hero() {
         animate={reduce ? undefined : { opacity: 1, scale: 1, rotate: 0 }}
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
       >
+        {/* very soft dots around the cameo only, never behind the text */}
+        <div
+          aria-hidden="true"
+          className="polka polka-hero pointer-events-none absolute -inset-[16%] -z-10 rounded-full [mask-image:radial-gradient(closest-side,#000_55%,transparent)]"
+        />
         <Cameo>
           <CatHero className="h-[92%] w-[92%] translate-y-[2%]" />
         </Cameo>

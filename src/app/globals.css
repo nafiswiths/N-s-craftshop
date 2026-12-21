@@ -87,6 +87,10 @@ body {
 .polka-soft { --dot: rgba(244, 166, 192, 0.35); }
 /* bold accent — use rarely */
 .polka-plum { --dot: #6b3a57; --polka-bg: #fdeef3; --r: 3px; }
+/* very soft, around the hero cameo (dot opacity ~0.2) */
+.polka-hero { --dot: rgba(244, 166, 192, 0.2); --polka-bg: transparent; }
+/* custom-order band: gentle pink dots; its text sits on a white card */
+.polka-band { --dot: rgba(244, 166, 192, 0.45); --polka-bg: #fdeef3; }
 /* white dots on the pink bar */
 .polka-white { --dot: rgba(255, 255, 255, 0.7); --polka-bg: var(--color-pink); }
 
