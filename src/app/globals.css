@@ -89,6 +89,12 @@ body {
 .polka-plum { --dot: #6b3a57; --polka-bg: #fdeef3; --r: 3px; }
 /* white dots on the pink bar */
 .polka-white { --dot: rgba(255, 255, 255, 0.7); --polka-bg: var(--color-pink); }
+/* continue the dot grid of the element above (the announcement bar) */
+.polka-follow {
+  background-position:
+    0 calc(0px - var(--bar-h, 0px)),
+    calc(var(--size) / 2) calc(var(--size) / 2 - var(--bar-h, 0px));
+}
 
 /* scalloped bottom edge */
 .scallop-bottom {
@@ -99,6 +105,14 @@ body {
 }
 
 /* scalloped top edge */
+/* scallops sized to the 28px polka grid: each bump holds one whole dot */
+.scallop-dots {
+  --s: 14px;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--s)) no-repeat,
+    radial-gradient(calc(var(--s) * 1.02) at 50% 0, #000 98%, #0000) 0 100% / calc(2 * var(--s)) var(--s) repeat-x;
+}
+
 .scallop-top {
   --s: 18px;
   mask:

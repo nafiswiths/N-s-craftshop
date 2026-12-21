@@ -59,7 +59,7 @@ export function Header() {
   return (
     <>
       <header className="sticky top-0 z-30">
-        <div className="scallop-bottom polka polka-white pb-3">
+        <div className="scallop-dots polka polka-white polka-follow pb-3">
           <div className="mx-auto flex max-w-6xl items-center gap-2 px-3 py-2 sm:px-5">
             <button type="button" className={`${iconBtn} md:hidden`} aria-label="Open menu" onClick={() => setMenu(true)}>
               <MenuIcon />
@@ -103,7 +103,6 @@ export function Header() {
             </div>
           </div>
         </div>
-        <div className="pearl-trim -mt-3 opacity-70" aria-hidden="true" />
       </header>
 
       {/* mobile menu */}
