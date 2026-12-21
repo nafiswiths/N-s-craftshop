@@ -10,7 +10,7 @@
   --color-mint: #cfefe3;
   --color-mint-deep: #8fd3b9;
   --color-peach: #ffd9c2;
-  --color-cream: #fff8f0;
+  --color-cream: #fae6e7;
   --color-plum: #4a2340;
   --color-plum-soft: #7a4f6c;
   --color-gold: #c9a66b;
@@ -68,6 +68,27 @@ body {
 }
 
 /* ---------- decorative utilities ---------- */
+
+/* polka dots — used only in a few chosen places (announcement, hero, product images,
+   custom-order band, footer, empty bag/wishlist) */
+.polka {
+  --dot: #f4a6c0;        /* dot colour */
+  --polka-bg: #fff6f9;   /* background */
+  --size: 28px;          /* spacing */
+  --r: 3.5px;            /* dot radius */
+  background-color: var(--polka-bg);
+  background-image:
+    radial-gradient(circle, var(--dot) var(--r), transparent calc(var(--r) + 0.5px)),
+    radial-gradient(circle, var(--dot) var(--r), transparent calc(var(--r) + 0.5px));
+  background-size: var(--size) var(--size);
+  background-position: 0 0, calc(var(--size) / 2) calc(var(--size) / 2);
+}
+/* soft dots for big areas behind text */
+.polka-soft { --dot: rgba(244, 166, 192, 0.35); }
+/* bold accent — use rarely */
+.polka-plum { --dot: #6b3a57; --polka-bg: #fdeef3; --r: 3px; }
+/* white dots on the pink bar */
+.polka-white { --dot: rgba(255, 255, 255, 0.7); --polka-bg: var(--color-pink); }
 
 /* scalloped bottom edge */
 .scallop-bottom {

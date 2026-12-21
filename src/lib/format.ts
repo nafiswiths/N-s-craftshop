@@ -91,6 +91,7 @@ export function friendlyError(e: unknown): string {
   const msg = e instanceof Error ? e.message : typeof e === "object" && e && "message" in e ? String((e as { message: unknown }).message) : String(e);
   if (msg.startsWith("OUT_OF_STOCK:")) return `Sorry, we don't have enough “${msg.slice(13).trim()}” left. Please lower the quantity.`;
   const map: Record<string, string> = {
+    LOGIN_REQUIRED: "Please sign in to place your order.",
     INVALID_NAME: "Please enter your name.",
     INVALID_PHONE: "Please enter a valid Bangladeshi mobile number (01XXXXXXXXX).",
     INVALID_ADDRESS: "Please enter your full address so we can find you.",

@@ -2,7 +2,8 @@
 import { demo } from "./demo";
 import { SEED_SETTINGS } from "./seed";
 import { isDemo, sb } from "./supabase";
-import type { CartLine, CustomRequest, CustomerInput, Order, Product, ProductInput, Settings, TrackResult } from "./types";
+import type { User } from "@supabase/supabase-js";
+import type { CartLine, CustomRequest, Customer, CustomerInput, Order, Product, ProductInput, Settings, TrackResult } from "./types";
 
 export { isDemo };
 
@@ -19,6 +20,18 @@ function mergeSettings(data: Partial<Settings> | null | undefined): Settings {
     delivery: { ...SEED_SETTINGS.delivery, ...(d.delivery ?? {}) },
     contact: { ...SEED_SETTINGS.contact, ...(d.contact ?? {}) },
     faq: Array.isArray(d.faq) ? d.faq : SEED_SETTINGS.faq,
+  };
+}
+
+function toCustomer(u: User | null | undefined): Customer | null {
+  if (!u) return null;
+  const m = (u.user_metadata ?? {}) as Record<string, unknown>;
+  const str = (v: unknown) => (typeof v === "string" ? v : "");
+  return {
+    id: u.id,
+    email: u.email ?? "",
+    name: str(m.full_name) || str(m.name) || (u.email ?? "").split("@")[0],
+    avatar: str(m.avatar_url) || str(m.picture),
   };
 }
 
@@ -43,6 +56,40 @@ export const api = {
   async addRequest(r: { name: string; phone: string; idea: string; budget: string }) {
     if (isDemo) return demo.addRequest(r);
     check(await sb().from("requests").insert(r));
+  },
+
+  // ---------------- customers (Google sign-in) ----------------
+  async getCustomer(): Promise<Customer | null> {
+    if (isDemo) return demo.getCustomer();
+    const { data } = await sb().auth.getSession();
+    return toCustomer(data.session?.user);
+  },
+  /** Subscribe to sign-in / sign-out. Returns an unsubscribe function. */
+  onCustomerChange(cb: (c: Customer | null) => void): () => void {
+    if (isDemo) return demo.onCustomerChange(cb);
+    const { data } = sb().auth.onAuthStateChange((_event, session) => cb(toCustomer(session?.user)));
+    return () => data.subscription.unsubscribe();
+  },
+  /** Redirects to Google, then back to the current page. */
+  async signInWithGoogle() {
+    if (isDemo) return demo.signInWithGoogle();
+    const { error } = await sb().auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: `${window.location.origin}${window.location.pathname}`, queryParams: { prompt: "select_account" } },
+    });
+    if (error) throw new Error(error.message);
+  },
+  async signOutCustomer() {
+    if (isDemo) return demo.signOutCustomer();
+    await sb().auth.signOut();
+  },
+  async myOrders(): Promise<Order[]> {
+    if (isDemo) return demo.myOrders();
+    const { data } = await sb().auth.getSession();
+    const id = data.session?.user.id;
+    if (!id) return [];
+    // filter explicitly: an admin can read every order, but "my orders" means mine
+    return check(await sb().from("orders").select("*").eq("user_id", id).order("created_at", { ascending: false }).limit(50)) as Order[];
   },
 
   // ---------------- admin ----------------

@@ -1,4 +1,6 @@
-# nspxce_ 🐱🎀
+# nspxce_ 🎀
+
+**Version 2.0.0**: customer sign-in with Google, polka-dot styling, #FAE6E7 background. Version 1 is tagged `v1.0.0`.
 
 A dreamy, mobile-first shop for handmade crochet, paintings, accessories and gift sets. It's built for customers in Bangladesh: Cash on Delivery only, prices in ৳, and Chattogram delivery zones.
 
@@ -45,10 +47,18 @@ Other scripts: `npm run build` (production build) and `npm run lint` (type-check
 
 Only users listed in `admins` can see orders or change products, requests and settings. Everyone else is blocked by the database itself, not only by the website.
 
-## 3. Turn off public sign-ups
+## 3. Customer sign-in with Google (v2)
 
-**Authentication → Sign In / Providers → User Signups**: switch off **Allow new users to sign up** and save.
-Even if someone did sign up, they couldn't do anything because they aren't in `admins`. Turning sign-ups off keeps the user list clean.
+Anyone can browse, but customers must **sign in with Google to place an order**. Admin access is unaffected: a Google user is just a customer unless they are in `admins`.
+
+1. **Keep sign-ups ON.** In **Authentication → Sign In / Providers → User Signups**, leave **Allow new users to sign up** switched on. Otherwise new customers can't create an account with Google. This is safe: only users in `admins` can manage the shop.
+2. **Create a Google OAuth client.** Go to <https://console.cloud.google.com> → create a project → **APIs & Services → OAuth consent screen**: choose *External*, fill in the app name (nspxce_), support email and logo, then **Publish app**. Next, **Credentials → Create credentials → OAuth client ID → Web application**:
+   - *Authorized JavaScript origins*: `https://nspxce.vercel.app`
+   - *Authorized redirect URIs*: `https://<your-project-ref>.supabase.co/auth/v1/callback` (copy it from the Google provider page in Supabase)
+3. **Turn on Google in Supabase.** In **Authentication → Sign In / Providers → Google**, switch it on, paste the **Client ID** and **Client Secret**, and save.
+4. **Allow the redirect back to the shop.** In **Authentication → URL Configuration**, set **Site URL** to `https://nspxce.vercel.app` and add these **Redirect URLs**: `https://nspxce.vercel.app/**` and `http://localhost:3000/**`.
+
+In demo mode, "Continue with Google" signs you in as a pretend shopper, so you can try the whole flow without any setup.
 
 ## 4. Environment variables
 
@@ -89,11 +99,11 @@ src/lib/store.tsx          bag + wishlist (localStorage), drawer/modal state
 ```
 
 ### Security model
-- **RLS on every table.** Visitors can read *visible* products and the settings, and can insert a custom request (validated). Everything else needs `is_admin()`.
-- **Orders can only be created through `place_order(customer, items)`.** This is a `security definer` function. It validates every field, locks the product rows (`FOR UPDATE`), uses the **database prices** (whatever price the browser sends is ignored), checks and decrements stock, increases `sold`, works out delivery from the settings, and generates a unique `NSP-XXXXXX` code. It also allows at most 5 orders per phone number every 30 minutes.
+- **RLS on every table.** Visitors can read *visible* products and the settings, and can insert a custom request (validated). A signed-in customer can read **only their own** orders. Everything else needs `is_admin()`.
+- **Orders can only be created through `place_order(customer, items)`, and only by a signed-in customer.** Anonymous visitors can't call it at all, and it also checks `auth.uid()` and raises `LOGIN_REQUIRED`. The order is saved with the customer's `user_id`. This is a `security definer` function. It validates every field, locks the product rows (`FOR UPDATE`), uses the **database prices** (whatever price the browser sends is ignored), checks and decrements stock, increases `sold`, works out delivery from the settings, and generates a unique `NSP-XXXXXX` code. It also allows at most 5 orders per phone number or account every 30 minutes.
 - **`track_order(code, phone)`** returns only the status and the item names and quantities, and only when both the code and the phone number match.
 - **Storage:** anyone can view `product-images`, but only admins can upload or delete.
-- Supabase's security advisor flags `place_order`, `track_order` and `is_admin` as "callable by anon". That is intentional: the first two are the public API, and `is_admin()` only reports on the caller.
+- Supabase's security advisor flags `track_order` and `is_admin` as "callable by anon", and `place_order` as callable by signed-in users. That is intentional: they are the public API, and `is_admin()` only reports on the caller.
 - Cancelling an order does **not** restock automatically. Adjust the stock in Products if needed.
 
 ### Customising

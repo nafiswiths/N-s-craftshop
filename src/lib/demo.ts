@@ -2,7 +2,7 @@
    Mirrors the rules of place_order / track_order in supabase/schema.sql. */
 import { normalizePhone } from "./format";
 import { SEED_SETTINGS, seedProducts } from "./seed";
-import type { CartLine, CustomRequest, CustomerInput, Order, OrderItem, Product, ProductInput, Settings, TrackResult } from "./types";
+import type { CartLine, CustomRequest, Customer, CustomerInput, Order, OrderItem, Product, ProductInput, Settings, TrackResult } from "./types";
 
 const K = {
   products: "nsp_demo_products",
@@ -10,7 +10,20 @@ const K = {
   requests: "nsp_demo_requests",
   settings: "nsp_demo_settings",
   admin: "nsp_demo_admin",
+  customer: "nsp_demo_customer",
 };
+
+/* Demo "Sign in with Google": a pretend shopper kept in localStorage. */
+const authListeners = new Set<(c: Customer | null) => void>();
+function demoCustomer(): Customer | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = localStorage.getItem(K.customer);
+    return raw ? (JSON.parse(raw) as Customer) : null;
+  } catch {
+    return null;
+  }
+}
 
 const wait = (ms = 250) => new Promise((r) => setTimeout(r, ms));
 
@@ -49,6 +62,8 @@ export const demo = {
 
   async placeOrder(c: CustomerInput, items: CartLine[]): Promise<{ code: string; total: number }> {
     await wait(700);
+    const me = demoCustomer();
+    if (!me) throw new Error("LOGIN_REQUIRED");
     const name = c.name.trim();
     const phone = normalizePhone(c.phone);
     if (name.length < 2 || name.length > 80) throw new Error("INVALID_NAME");
@@ -92,7 +107,7 @@ export const demo = {
 
     const now = new Date().toISOString();
     orders.unshift({
-      id: uid(), code, customer_name: name, phone, address: c.address.trim(), area: c.area.trim(), note: c.note.trim(),
+      id: uid(), code, user_id: me.id, customer_name: name, phone, address: c.address.trim(), area: c.area.trim(), note: c.note.trim(),
       zone: c.zone, items: lines, subtotal, delivery, total: subtotal + delivery, status: "placed", created_at: now, updated_at: now,
     });
     write(K.products, products);
@@ -113,6 +128,33 @@ export const demo = {
     const list = read<CustomRequest[]>(K.requests, () => []);
     list.unshift({ id: uid(), ...r, done: false, created_at: new Date().toISOString() });
     write(K.requests, list);
+  },
+
+  // ---------- customers ----------
+  async getCustomer(): Promise<Customer | null> {
+    return demoCustomer();
+  },
+  onCustomerChange(cb: (c: Customer | null) => void) {
+    authListeners.add(cb);
+    return () => {
+      authListeners.delete(cb);
+    };
+  },
+  async signInWithGoogle() {
+    await wait(500);
+    const c: Customer = { id: "00000000-0000-4000-9000-000000000001", email: "shopper@example.com", name: "Demo Shopper", avatar: "" };
+    localStorage.setItem(K.customer, JSON.stringify(c));
+    authListeners.forEach((f) => f(c));
+  },
+  async signOutCustomer() {
+    localStorage.removeItem(K.customer);
+    authListeners.forEach((f) => f(null));
+  },
+  async myOrders(): Promise<Order[]> {
+    await wait(250);
+    const me = demoCustomer();
+    if (!me) return [];
+    return read<Order[]>(K.orders, () => []).filter((o) => o.user_id === me.id);
   },
 
   // ---------- admin ----------

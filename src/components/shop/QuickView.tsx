@@ -11,7 +11,7 @@ import { ProductImage } from "./ProductImage";
 import { WishButton } from "./WishButton";
 
 export function QuickView() {
-  const { quickView: qv, setQuickView, addToCart, byId, openDrawer, setCheckoutOpen } = useShop();
+  const { quickView: qv, setQuickView, addToCart, byId, openDrawer, startCheckout } = useShop();
   // always show the freshest copy of the product (stock may have changed)
   const p = qv ? byId.get(qv.id) ?? qv : null;
   const [img, setImg] = useState(0);
@@ -98,7 +98,7 @@ export function QuickView() {
                     if (addToCart(p, Math.min(qty, max))) {
                       close();
                       openDrawer("bag");
-                      setCheckoutOpen(true);
+                      startCheckout();
                     }
                   }}
                   className="btn-primary min-h-12 rounded-full font-bold transition active:scale-95 disabled:opacity-50"

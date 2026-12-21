@@ -16,7 +16,7 @@ function Easel({ children }: { children: ReactNode }) {
     <g>
       <path d="M150 210 L112 268 M150 210 L188 268 M150 200 L150 262" {...sw} stroke="#B88A5C" strokeWidth="6" />
       <rect x="90" y="70" width="120" height="120" rx="6" fill="#fff" {...sw} />
-      <rect x="98" y="78" width="104" height="104" rx="3" fill="#FFF8F0" />
+      <rect x="98" y="78" width="104" height="104" rx="3" fill="#FAE6E7" />
       {children}
       <rect x="82" y="188" width="136" height="10" rx="5" fill="#E7D3AC" {...sw} strokeWidth="2.5" />
     </g>
@@ -53,7 +53,7 @@ function Motif({ art }: { art: string }) {
         <g>
           {tulip(150, 60, "#F7C6D9")}
           {tulip(114, 80, "#DCCFF5", -14)}
-          {tulip(186, 80, "#FFF8F0", 14)}
+          {tulip(186, 80, "#FAE6E7", 14)}
           {tulip(132, 96, "#FFD9C2", -6)}
           {tulip(170, 96, "#E98FB3", 6)}
           <path d="M92 150 L150 268 L208 150 Q150 172 92 150Z" fill="#fff" {...sw} />
@@ -70,7 +70,7 @@ function Motif({ art }: { art: string }) {
           <path d="M96 130 Q150 20 204 130" fill="none" stroke={P} strokeWidth="2" strokeDasharray="2 6" />
           <path d="M80 140 Q76 118 110 116 L190 116 Q224 118 220 140 Q216 230 150 262 Q84 230 80 140Z" fill="#F49AB8" {...sw} />
           {[[110, 150], [150, 146], [190, 150], [126, 182], [174, 182], [150, 214], [112, 210], [188, 208], [150, 240]].map(([x, y], i) => (
-            <ellipse key={i} cx={x} cy={y} rx="3.5" ry="5" fill="#FFF8F0" />
+            <ellipse key={i} cx={x} cy={y} rx="3.5" ry="5" fill="#FAE6E7" />
           ))}
           <path d="M100 118 l14 -20 l14 16 l12 -22 l12 22 l12 -16 l14 20 l12 -20 l10 22Z" fill="#8FD3B9" {...sw} strokeWidth="2.5" />
           <circle cx="150" cy="132" r="7" fill="#fff" stroke="#C9A66B" strokeWidth="2" />
@@ -82,9 +82,9 @@ function Motif({ art }: { art: string }) {
           <rect x="70" y="50" width="160" height="200" rx="4" fill="#E7D3AC" {...sw} />
           <rect x="82" y="62" width="136" height="176" fill="#FDE7EF" />
           <rect x="82" y="62" width="136" height="90" fill="#FFD9C2" opacity=".7" />
-          <circle cx="182" cy="104" r="18" fill="#FFF8F0" opacity=".9" />
+          <circle cx="182" cy="104" r="18" fill="#FAE6E7" opacity=".9" />
           <path d="M82 170 Q120 140 150 166 Q182 140 218 168 L218 238 L82 238Z" fill="#CFEFE3" />
-          {[[104, 190, "#F7C6D9"], [130, 206, "#E98FB3"], [160, 188, "#FFF8F0"], [188, 206, "#F7C6D9"], [116, 224, "#DCCFF5"], [176, 226, "#FFD9C2"], [204, 186, "#E98FB3"]].map(([x, y, c], i) => (
+          {[[104, 190, "#F7C6D9"], [130, 206, "#E98FB3"], [160, 188, "#FAE6E7"], [188, 206, "#F7C6D9"], [116, 224, "#DCCFF5"], [176, 226, "#FFD9C2"], [204, 186, "#E98FB3"]].map(([x, y, c], i) => (
             <g key={i}>
               <circle cx={x as number} cy={y as number} r="11" fill={c as string} stroke={P} strokeWidth="1.8" />
               <path d={`M${(x as number) - 4} ${y} q4 -6 8 0 q-4 4 -8 0`} fill="none" stroke={P} strokeWidth="1.4" />
@@ -97,7 +97,7 @@ function Motif({ art }: { art: string }) {
       return (
         <Easel>
           <rect x="98" y="78" width="104" height="104" fill="#B9A4E6" opacity=".55" />
-          <circle cx="170" cy="106" r="16" fill="#FFF8F0" />
+          <circle cx="170" cy="106" r="16" fill="#FAE6E7" />
           <circle cx="178" cy="100" r="14" fill="#C8B6EC" />
           <path d="M112 182 L112 156 Q112 140 126 140 L150 140 L150 182Z" fill={P} opacity=".85" />
           <path d="M116 146 L114 132 L124 140Z M146 146 L148 132 L138 140Z" fill={P} opacity=".85" />
@@ -112,7 +112,7 @@ function Motif({ art }: { art: string }) {
       return (
         <Easel>
           <rect x="98" y="78" width="104" height="104" fill="#FDE7EF" />
-          <path d="M112 162 L150 118 L190 162Z" fill="#FFF8F0" {...sw} strokeWidth="2.2" />
+          <path d="M112 162 L150 118 L190 162Z" fill="#FAE6E7" {...sw} strokeWidth="2.2" />
           <path d="M112 162 L190 162 L190 172 L112 172Z" fill="#FFD9C2" {...sw} strokeWidth="2.2" />
           <path d="M118 155 L184 155" stroke="#F49AB8" strokeWidth="5" />
           <path d="M142 118 q-6 -14 6 -18 q12 2 6 18z" fill="#F49AB8" {...sw} strokeWidth="2" />
@@ -176,14 +176,14 @@ function Motif({ art }: { art: string }) {
     case "gift-basket":
       return (
         <g>
-          {[[112, 112, "#F7C6D9"], [150, 96, "#E98FB3"], [188, 112, "#FFD9C2"], [132, 128, "#DCCFF5"], [170, 128, "#FFF8F0"]].map(([x, y, c], i) => (
+          {[[112, 112, "#F7C6D9"], [150, 96, "#E98FB3"], [188, 112, "#FFD9C2"], [132, 128, "#DCCFF5"], [170, 128, "#FAE6E7"]].map(([x, y, c], i) => (
             <g key={i}>
               <circle cx={x as number} cy={y as number} r="20" fill={c as string} stroke={P} strokeWidth="2.5" />
               <path d={`M${(x as number) - 8} ${y} q8 -12 16 0 q-8 8 -16 0`} fill="none" stroke={P} strokeWidth="2" />
             </g>
           ))}
           <path d="M94 140 Q84 118 108 132 M206 140 Q216 118 192 132" fill="#8FD3B9" {...sw} strokeWidth="2.5" />
-          <path d="M70 146 h160 l-14 108 h-132z" fill="#FFF8F0" {...sw} />
+          <path d="M70 146 h160 l-14 108 h-132z" fill="#FAE6E7" {...sw} />
           <path d="M70 146 h160" stroke="#C9A66B" strokeWidth="4" />
           <path d="M80 170 h140 M78 196 h144 M84 222 h132" stroke="#F7C6D9" strokeWidth="3" strokeDasharray="10 6" />
           <path d="M150 168 q-24 -16 -28 2 q4 14 28 -2z M150 168 q24 -16 28 2 q-4 14 -28 -2z" fill="#E98FB3" {...sw} strokeWidth="2.2" />
@@ -209,7 +209,8 @@ function Motif({ art }: { art: string }) {
   }
 }
 
-export function PlaceholderArt({ art, category, className = "", label }: { art: string | null; category: string; className?: string; label?: string }) {
+/** `bare` drops the painted background so a CSS background (e.g. polka) shows through. */
+export function PlaceholderArt({ art, category, className = "", label, bare = false }: { art: string | null; category: string; className?: string; label?: string; bare?: boolean }) {
   const id = useId().replace(/:/g, "");
   const [a, b] = BG[category] ?? BG.crochet;
   return (
@@ -223,8 +224,8 @@ export function PlaceholderArt({ art, category, className = "", label }: { art: 
           <circle cx="12" cy="12" r="1.8" fill="#fff" opacity=".7" />
         </pattern>
       </defs>
-      <rect width="300" height="300" fill={`url(#g${id})`} />
-      <rect width="300" height="300" fill={`url(#d${id})`} />
+      {!bare && <rect width="300" height="300" fill={`url(#g${id})`} />}
+      {!bare && <rect width="300" height="300" fill={`url(#d${id})`} />}
       <ellipse cx="150" cy="276" rx="96" ry="10" fill={P} opacity=".07" />
       <Motif art={art ?? ""} />
     </svg>

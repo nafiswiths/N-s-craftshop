@@ -1,3 +1,5 @@
+import { AccountModal } from "@/components/auth/AccountModal";
+import { LoginModal } from "@/components/auth/LoginModal";
 import { Checkout } from "@/components/cart/Checkout";
 import { Drawer } from "@/components/cart/Drawer";
 import { Ambient } from "@/components/fx/Ambient";
@@ -25,6 +27,8 @@ export default function ShopLayout({ children }: { children: React.ReactNode }) 
       <QuickView />
       <Drawer />
       <Checkout />
+      <LoginModal />
+      <AccountModal />
     </ShopProvider>
   );
 }

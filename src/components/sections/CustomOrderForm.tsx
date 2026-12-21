@@ -39,9 +39,10 @@ export function CustomOrderForm() {
   };
 
   return (
-    <section id="custom" aria-labelledby="custom-title" className="relative z-10 mx-auto max-w-6xl scroll-mt-24 px-3 py-14 sm:px-5">
-      <FadeUp className="lace-bg relative overflow-hidden rounded-[2.5rem] p-1.5 shadow-[var(--shadow-soft)]">
-        <div className="grid gap-6 rounded-[2.2rem] bg-cream/90 p-5 ring-1 ring-gold/40 sm:p-8 md:grid-cols-[1fr_1.2fr]">
+    <section id="custom" aria-labelledby="custom-title" className="polka polka-plum relative z-10 my-10 scroll-mt-24 py-12 sm:py-16">
+      <div className="mx-auto max-w-6xl px-3 sm:px-5">
+      <FadeUp className="relative overflow-hidden rounded-[2.5rem] bg-white p-1.5 shadow-[var(--shadow-lift)]">
+        <div className="grid gap-6 rounded-[2.2rem] bg-white p-5 ring-1 ring-gold/40 sm:p-8 md:grid-cols-[1fr_1.2fr]">
           <div className="text-center md:text-left">
             <p className="font-script text-3xl text-rose">dream it with me</p>
             <h2 id="custom-title" className="text-4xl sm:text-5xl">Custom order</h2>
@@ -63,7 +64,7 @@ export function CustomOrderForm() {
               <button type="button" onClick={() => { setSent(false); setF({ ...f, idea: "" }); }} className="mt-2 min-h-11 rounded-full px-5 font-bold ring-1 ring-pink hover:bg-pink-soft">Send another idea</button>
             </div>
           ) : (
-            <form onSubmit={submit} noValidate className="grid gap-3 rounded-3xl bg-white/80 p-4 ring-1 ring-pink sm:p-5">
+            <form onSubmit={submit} noValidate className="grid gap-3 rounded-3xl bg-pink-soft/50 p-4 ring-1 ring-pink sm:p-5">
               <div className="grid gap-3 sm:grid-cols-2">
                 <Field label="Your name" required autoComplete="name" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} error={err.name} maxLength={80} />
                 <Field label="Mobile / WhatsApp" required type="tel" inputMode="tel" autoComplete="tel" placeholder="01XXXXXXXXX" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} error={err.phone} maxLength={20} />
@@ -82,6 +83,7 @@ export function CustomOrderForm() {
           )}
         </div>
       </FadeUp>
+      </div>
     </section>
   );
 }

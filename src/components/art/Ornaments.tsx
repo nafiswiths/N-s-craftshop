@@ -44,7 +44,7 @@ export function Cameo({ children, className = "" }: { children: ReactNode; class
       <svg viewBox="0 0 400 500" className="absolute inset-0 h-full w-full" aria-hidden="true">
         <defs>
           <radialGradient id={`bg${id}`} cx="50%" cy="40%" r="65%">
-            <stop offset="0" stopColor="#FFF8F0" />
+            <stop offset="0" stopColor="#FAE6E7" />
             <stop offset=".7" stopColor="#FDE7EF" />
             <stop offset="1" stopColor="#F7C6D9" />
           </radialGradient>

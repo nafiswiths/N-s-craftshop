@@ -108,7 +108,7 @@ export function Drawer() {
               <span>{taka(s.subtotal)}</span>
             </div>
             <p className="mb-3 text-xs text-plum-soft">Delivery is added at checkout. Cash on delivery.</p>
-            <button type="button" onClick={() => s.setCheckoutOpen(true)} className="btn-primary min-h-12 w-full rounded-full text-base font-bold active:scale-[.98]">
+            <button type="button" onClick={() => s.startCheckout()} className="btn-primary min-h-12 w-full rounded-full text-base font-bold active:scale-[.98]">
               Checkout
             </button>
           </div>
@@ -121,7 +121,9 @@ export function Drawer() {
 function Empty({ title, text, action, onAction }: { title: string; text: string; action: string; onAction: () => void }) {
   return (
     <div className="flex flex-col items-center gap-2 py-10 text-center">
-      <SleepingCat size={180} />
+      <div className="polka polka-soft flex h-52 w-52 items-center justify-center rounded-full ring-1 ring-pink">
+        <SleepingCat size={170} />
+      </div>
       <p className="font-display text-2xl italic">{title}</p>
       <p className="max-w-[16rem] text-sm text-plum-soft">{text}</p>
       <a href="/#shop" onClick={onAction} className="btn-primary mt-2 inline-flex min-h-11 items-center rounded-full px-5 font-bold">{action}</a>

@@ -33,6 +33,7 @@ create index if not exists products_visible_idx  on public.products (visible);
 create table if not exists public.orders (
   id            uuid primary key default gen_random_uuid(),
   code          text not null unique,
+  user_id       uuid references auth.users (id) on delete set null,  -- the signed-in customer
   customer_name text not null,
   phone         text not null,
   address       text not null,
@@ -51,6 +52,9 @@ create table if not exists public.orders (
 create index if not exists orders_created_idx on public.orders (created_at desc);
 create index if not exists orders_status_idx  on public.orders (status);
 create index if not exists orders_phone_idx   on public.orders (phone);
+-- v2: orders belong to a signed-in customer (safe to re-run on a v1 database)
+alter table public.orders add column if not exists user_id uuid references auth.users (id) on delete set null;
+create index if not exists orders_user_idx    on public.orders (user_id);
 
 create table if not exists public.requests (
   id         uuid primary key default gen_random_uuid(),
@@ -160,10 +164,14 @@ drop policy if exists "settings admin update" on public.settings;
 create policy "settings admin update" on public.settings
   for update to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
 
--- orders: only admins. NO insert policy — orders are created only via place_order().
+-- orders: admins manage everything; a signed-in customer can read only their own orders.
+-- NO insert policy — orders are created only via place_order().
 drop policy if exists "orders admin read" on public.orders;
 create policy "orders admin read" on public.orders
   for select to authenticated using ((select public.is_admin()));
+drop policy if exists "orders own read" on public.orders;
+create policy "orders own read" on public.orders
+  for select to authenticated using (user_id = (select auth.uid()));
 drop policy if exists "orders admin update" on public.orders;
 create policy "orders admin update" on public.orders
   for update to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
@@ -233,8 +241,12 @@ declare
   v_free_above integer := 0;
   v_code    text;
   v_recent  integer;
+  v_uid     uuid := auth.uid();
   r record;
 begin
+  -- customers must be signed in to order
+  if v_uid is null then raise exception 'LOGIN_REQUIRED'; end if;
+
   -- validate customer
   if char_length(v_name) < 2 or char_length(v_name) > 80 then raise exception 'INVALID_NAME'; end if;
   if v_phone is null then raise exception 'INVALID_PHONE'; end if;
@@ -249,9 +261,9 @@ begin
   end if;
   if jsonb_array_length(items) > 30 then raise exception 'TOO_MANY_ITEMS'; end if;
 
-  -- basic flood protection: max 5 orders per phone in 30 minutes
+  -- basic flood protection: max 5 orders per phone or per account in 30 minutes
   select count(*) into v_recent from public.orders o
-   where o.phone = v_phone and o.created_at > now() - interval '30 minutes';
+   where (o.phone = v_phone or o.user_id = v_uid) and o.created_at > now() - interval '30 minutes';
   if v_recent >= 5 then raise exception 'TOO_MANY_ORDERS'; end if;
 
   if exists (
@@ -308,8 +320,8 @@ begin
     exit when not exists (select 1 from public.orders o where o.code = v_code);
   end loop;
 
-  insert into public.orders (code, customer_name, phone, address, area, note, zone, items, subtotal, delivery, total)
-  values (v_code, v_name, v_phone, v_address, v_area, v_note, v_zone, v_lines, v_subtotal, v_delivery, v_subtotal + v_delivery);
+  insert into public.orders (code, user_id, customer_name, phone, address, area, note, zone, items, subtotal, delivery, total)
+  values (v_code, v_uid, v_name, v_phone, v_address, v_area, v_note, v_zone, v_lines, v_subtotal, v_delivery, v_subtotal + v_delivery);
 
   return jsonb_build_object('code', v_code, 'total', v_subtotal + v_delivery);
 end;
@@ -346,7 +358,8 @@ $$;
 
 revoke all on function public.place_order(jsonb, jsonb) from public;
 revoke all on function public.track_order(text, text) from public;
-grant execute on function public.place_order(jsonb, jsonb) to anon, authenticated;
+revoke execute on function public.place_order(jsonb, jsonb) from anon;
+grant execute on function public.place_order(jsonb, jsonb) to authenticated;
 grant execute on function public.track_order(text, text) to anon, authenticated;
 grant execute on function public.is_admin() to anon, authenticated;
 grant execute on function public.normalize_bd_phone(text) to anon, authenticated;

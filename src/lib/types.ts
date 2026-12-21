@@ -36,6 +36,7 @@ export interface OrderItem {
 export interface Order {
   id: string;
   code: string;
+  user_id?: string | null;
   customer_name: string;
   phone: string;
   address: string;
@@ -108,3 +109,11 @@ export interface TrackResult {
 }
 
 export type ProductInput = Omit<Product, "id" | "created_at" | "updated_at" | "sold"> & { sold?: number };
+
+/** A signed-in shopper (Google account). */
+export interface Customer {
+  id: string;
+  email: string;
+  name: string;
+  avatar: string;
+}

@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { api } from "./api";
 import { SEED_SETTINGS } from "./seed";
-import type { CartLine, Product, Settings } from "./types";
+import type { CartLine, Customer, Product, Settings } from "./types";
 import { flyToCart } from "@/components/fx/FlyToCart";
 import { useToast } from "@/components/ui/Toast";
 
@@ -39,6 +39,18 @@ interface ShopState {
   setSearchOpen: (v: boolean) => void;
 
   bump: number;
+
+  /** signed-in shopper, null when signed out; authReady is false until we know */
+  customer: Customer | null;
+  authReady: boolean;
+  loginOpen: boolean;
+  setLoginOpen: (v: boolean) => void;
+  accountOpen: boolean;
+  setAccountOpen: (v: boolean) => void;
+  /** Opens checkout, or asks the shopper to sign in first and continues afterwards. */
+  startCheckout: () => void;
+  signInWithGoogle: () => Promise<void>;
+  signOut: () => Promise<void>;
 }
 
 const Ctx = createContext<ShopState | null>(null);
@@ -49,6 +61,7 @@ export function useShop() {
   return c;
 }
 
+const AFTER_LOGIN_KEY = "nsp_after_login";
 const CART_KEY = "nsp_cart";
 const WISH_KEY = "nsp_wishlist";
 
@@ -75,6 +88,70 @@ export function ShopProvider({ children }: { children: ReactNode }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [bump, setBump] = useState(0);
   const [reloadKey, setReloadKey] = useState(0);
+  const [customer, setCustomer] = useState<Customer | null>(null);
+  const [authReady, setAuthReady] = useState(false);
+  const [loginOpen, setLoginOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
+
+  // who is signed in (also picks up the session when Google redirects back)
+  useEffect(() => {
+    let alive = true;
+    const resume = (c: Customer | null) => {
+      if (!c) return;
+      let intent: string | null = null;
+      try {
+        intent = sessionStorage.getItem(AFTER_LOGIN_KEY);
+        sessionStorage.removeItem(AFTER_LOGIN_KEY);
+      } catch {}
+      setLoginOpen(false);
+      if (intent === "checkout") window.setTimeout(() => setCheckoutOpen(true), 150);
+    };
+    api
+      .getCustomer()
+      .then((c) => {
+        if (!alive) return;
+        setCustomer(c);
+        setAuthReady(true);
+        resume(c);
+      })
+      .catch(() => alive && setAuthReady(true));
+    const off = api.onCustomerChange((c) => {
+      if (!alive) return;
+      setCustomer(c);
+      setAuthReady(true);
+      resume(c);
+    });
+    return () => {
+      alive = false;
+      off();
+    };
+  }, []);
+
+  const startCheckout = useCallback(() => {
+    if (customer) {
+      setCheckoutOpen(true);
+      return;
+    }
+    try {
+      sessionStorage.setItem(AFTER_LOGIN_KEY, "checkout");
+    } catch {}
+    setLoginOpen(true);
+  }, [customer]);
+
+  const signInWithGoogle = useCallback(async () => {
+    try {
+      await api.signInWithGoogle();
+    } catch {
+      toast("Google sign-in isn't available right now. Please try again.", "error");
+    }
+  }, [toast]);
+
+  const signOut = useCallback(async () => {
+    await api.signOutCustomer();
+    setAccountOpen(false);
+    setCheckoutOpen(false);
+    toast("You're signed out", "info");
+  }, [toast]);
 
   useEffect(() => {
     const c = load<CartLine[]>(CART_KEY, []);
@@ -206,6 +283,22 @@ export function ShopProvider({ children }: { children: ReactNode }) {
     searchOpen,
     setSearchOpen,
     bump,
+    customer,
+    authReady,
+    loginOpen,
+    setLoginOpen: (v) => {
+      setLoginOpen(v);
+      if (!v) {
+        try {
+          sessionStorage.removeItem(AFTER_LOGIN_KEY);
+        } catch {}
+      }
+    },
+    accountOpen,
+    setAccountOpen,
+    startCheckout,
+    signInWithGoogle,
+    signOut,
   };
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

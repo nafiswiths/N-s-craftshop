@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { useShop } from "@/lib/store";
 import { friendlyError, normalizePhone, taka } from "@/lib/format";
@@ -26,6 +26,11 @@ export function Checkout() {
   const [done, setDone] = useState<{ code: string; total: number; phone: string } | null>(null);
   const [copied, setCopied] = useState(false);
 
+  // prefill the name from the Google account (still editable)
+  useEffect(() => {
+    if (s.checkoutOpen && s.customer) setF((x) => (x.name ? x : { ...x, name: s.customer!.name }));
+  }, [s.checkoutOpen, s.customer]);
+
   const d = s.settings.delivery;
   const freeDelivery = d.free_above > 0 && s.subtotal >= d.free_above;
   const delivery = freeDelivery ? 0 : f.zone === "inside" ? d.inside : d.outside;
@@ -48,6 +53,11 @@ export function Checkout() {
   const submit = async (ev: React.FormEvent) => {
     ev.preventDefault();
     setFormError("");
+    if (!s.customer) {
+      s.setCheckoutOpen(false);
+      s.startCheckout();
+      return;
+    }
     const e = validate();
     setErrors(e);
     if (Object.keys(e).length) {
@@ -137,9 +147,10 @@ export function Checkout() {
           ) : (
             <motion.form key="form" onSubmit={submit} noValidate exit={{ opacity: 0 }} className="p-5 sm:p-7">
               <div className="mb-4 flex items-center justify-between">
-                <div>
+                <div className="min-w-0">
                   <p className="font-script text-2xl text-rose">almost yours</p>
                   <h2 id="co-title" className="text-3xl">Checkout</h2>
+                  {s.customer && <p className="truncate text-xs text-plum-soft">Ordering as {s.customer.email}</p>}
                 </div>
                 <CloseButton onClick={close} />
               </div>

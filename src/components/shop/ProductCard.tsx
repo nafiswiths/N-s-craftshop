@@ -19,14 +19,14 @@ export function ProductCard({ p }: { p: Product }) {
     <article className="group relative pt-5">
       <CatEars className="absolute left-1/2 top-1 z-0 w-28 -translate-x-1/2 translate-y-6 transition-transform duration-300 ease-out group-hover:translate-y-0 group-focus-within:translate-y-0 motion-reduce:hidden" />
       <div className="card-frame relative z-10 flex h-full flex-col overflow-hidden rounded-[1.75rem] transition duration-300 group-hover:-translate-y-1.5 group-hover:shadow-[var(--shadow-lift)] motion-reduce:transform-none">
-        <div ref={imgRef} className="relative aspect-square overflow-hidden rounded-t-[1.6rem] bg-pink-soft">
+        <div ref={imgRef} className="polka polka-soft relative aspect-square overflow-hidden rounded-t-[1.6rem]">
           <button
             type="button"
             onClick={() => setQuickView(p)}
             className="block h-full w-full focus-visible:outline-offset-[-4px]"
             aria-label={`Quick view ${p.name}`}
           >
-            <ProductImage product={p} className={`transition duration-500 group-hover:scale-[1.04] ${soldOut ? "opacity-60 grayscale-[40%]" : ""}`} />
+            <ProductImage product={p} bare className={`transition duration-500 group-hover:scale-[1.04] ${soldOut ? "opacity-60 grayscale-[40%]" : ""}`} />
           </button>
           <Badges p={p} className="pointer-events-none absolute left-2 top-2 max-w-[70%]" />
           <WishButton id={p.id} name={p.name} className="absolute right-2 top-2" />

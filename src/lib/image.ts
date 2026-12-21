@@ -10,7 +10,7 @@ export async function resizeImage(file: File, max = 1400, quality = 0.85): Promi
   canvas.height = h;
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Your browser can't resize images.");
-  ctx.fillStyle = "#FFF8F0"; // JPEG has no transparency — use cream instead of black
+  ctx.fillStyle = "#FAE6E7"; // JPEG has no transparency — use cream instead of black
   ctx.fillRect(0, 0, w, h);
   ctx.drawImage(bitmap as CanvasImageSource, 0, 0, w, h);
   if ("close" in bitmap && typeof bitmap.close === "function") bitmap.close();

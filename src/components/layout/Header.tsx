@@ -4,7 +4,8 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { useState } from "react";
 import { useShop } from "@/lib/store";
-import { BagIcon, HeartIcon, MenuIcon, SearchIcon } from "../ui/Icons";
+import { BagIcon, HeartIcon, LockIcon, MenuIcon, SearchIcon, UserIcon } from "../ui/Icons";
+import { Avatar } from "../auth/AccountModal";
 import { CloseButton, Modal } from "../ui/Modal";
 import { SearchBox } from "./SearchBox";
 
@@ -51,7 +52,8 @@ export function CountBadge({ n, bump = 0 }: { n: number; bump?: number }) {
 const iconBtn = "relative inline-flex h-11 w-11 items-center justify-center rounded-full text-plum transition hover:bg-pink-soft";
 
 export function Header() {
-  const { cartCount, wishlist, openDrawer, bump, setSearchOpen, searchOpen } = useShop();
+  const { cartCount, wishlist, openDrawer, bump, setSearchOpen, searchOpen, customer, authReady, setLoginOpen, setAccountOpen } = useShop();
+  const openAccount = () => (customer ? setAccountOpen(true) : setLoginOpen(true));
   const [menu, setMenu] = useState(false);
 
   return (
@@ -85,6 +87,15 @@ export function Header() {
                 <HeartIcon />
                 <CountBadge n={wishlist.length} />
               </button>
+              <button
+                type="button"
+                className={iconBtn}
+                aria-label={customer ? `My account (${customer.name})` : "Sign in"}
+                onClick={openAccount}
+                disabled={!authReady}
+              >
+                {customer ? <Avatar name={customer.name} src={customer.avatar} size={30} /> : <UserIcon />}
+              </button>
               <button type="button" data-cart-target className={iconBtn} aria-label={`Bag, ${cartCount} items`} onClick={() => openDrawer("bag")}>
                 <BagIcon />
                 <CountBadge n={cartCount} bump={bump} />
@@ -111,8 +122,23 @@ export function Header() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenu(false);
+                    openAccount();
+                  }}
+                  className="flex min-h-12 w-full items-center rounded-2xl px-4 text-left font-display text-2xl italic hover:bg-pink-soft"
+                >
+                  {customer ? "My account" : "Sign in"}
+                </button>
+              </li>
             </ul>
           </nav>
+          <Link href="/admin/login" onClick={() => setMenu(false)} className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-xs font-semibold text-plum-soft hover:bg-pink-soft">
+            <LockIcon size={14} /> Admin login
+          </Link>
         </div>
       </Modal>
 

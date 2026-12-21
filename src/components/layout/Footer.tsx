@@ -5,7 +5,7 @@ import { useShop } from "@/lib/store";
 import { waLink } from "@/lib/format";
 import { PawPrint } from "../art/Cats";
 import { Wordmark } from "./Header";
-import { FacebookIcon, InstagramIcon, MailIcon, PhoneIcon, WhatsAppIcon } from "../ui/Icons";
+import { FacebookIcon, InstagramIcon, LockIcon, MailIcon, PhoneIcon, WhatsAppIcon } from "../ui/Icons";
 import { NAV } from "./Header";
 
 export function Footer() {
@@ -20,7 +20,7 @@ export function Footer() {
   ].filter(Boolean) as { href: string; label: string; icon: React.ReactNode; name: string }[];
 
   return (
-    <footer className="scallop-top relative z-10 mt-16 bg-pink-soft pb-28 pt-12 md:pb-10">
+    <footer className="scallop-top polka polka-soft relative z-10 mt-16 pb-28 pt-12 md:pb-10">
       <div className="mx-auto grid max-w-6xl gap-8 px-5 md:grid-cols-3">
         <div>
           <div className="flex items-center gap-2">
@@ -51,8 +51,13 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="mx-auto mt-8 flex max-w-6xl items-center justify-center gap-2 px-5 text-xs text-plum-soft">
-        <PawPrint size={16} color="#E98FB3" /> © {new Date().getFullYear()} nspxce_ · Cash on delivery across Bangladesh <PawPrint size={16} color="#E98FB3" />
+      <div className="mx-auto mt-8 flex max-w-6xl flex-col items-center gap-2 px-5 text-xs text-plum-soft sm:flex-row sm:justify-between">
+        <p className="flex items-center gap-2">
+          <PawPrint size={16} color="#E98FB3" /> © {new Date().getFullYear()} nspxce_ · Cash on delivery across Bangladesh <PawPrint size={16} color="#E98FB3" />
+        </p>
+        <Link href="/admin/login" className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white/80 px-3 font-semibold ring-1 ring-pink hover:bg-white hover:text-plum">
+          <LockIcon size={14} /> Admin login
+        </Link>
       </div>
     </footer>
   );
