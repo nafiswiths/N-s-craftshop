@@ -60,7 +60,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   return (
     <AdminCtx.Provider value={admin}>
       <div className="min-h-dvh bg-cream md:grid md:grid-cols-[15rem_1fr]">
-        <aside className="lace-bg sticky top-0 z-30 border-b border-gold/30 md:h-dvh md:border-b-0 md:border-r">
+        <aside className="polka polka-white sticky top-0 z-30 border-b border-gold/30 md:h-dvh md:border-b-0 md:border-r">
           <div className="flex items-center justify-between gap-2 px-4 py-3 md:block md:px-5 md:py-6">
             <Link href="/admin" className="flex items-center gap-2">
               <Wordmark className="text-[1.65rem]" />

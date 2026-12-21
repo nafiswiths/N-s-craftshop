@@ -38,10 +38,10 @@ export function Hero() {
         animate={reduce ? undefined : { opacity: 1, scale: 1, rotate: 0 }}
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
       >
-        {/* soft lace dots around the cameo only, never behind the text */}
+        {/* white-on-pink dots around the cameo only, never behind the text */}
         <div
           aria-hidden="true"
-          className="lace-bg pointer-events-none absolute -inset-[14%] -z-10 rounded-full [mask-image:radial-gradient(closest-side,#000_60%,transparent)]"
+          className="polka polka-white pointer-events-none absolute -inset-[14%] -z-10 rounded-full [mask-image:radial-gradient(closest-side,#000_60%,transparent)]"
         />
         <Cameo>
           <CatHero className="h-[92%] w-[92%] translate-y-[2%]" />

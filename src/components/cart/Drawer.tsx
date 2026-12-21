@@ -18,7 +18,7 @@ export function Drawer() {
   return (
     <Modal open={!!s.drawer} onClose={s.closeDrawer} variant="right" label={tab === "bag" ? "Your bag" : "Your wishlist"} className="flex h-full w-[min(100vw,26rem)]">
       <div className="flex h-full w-full flex-col bg-cream shadow-[var(--shadow-lift)]">
-        <div className="lace-bg flex items-center justify-between gap-2 px-4 pb-3 pt-4">
+        <div className="polka polka-white flex items-center justify-between gap-2 px-4 pb-3 pt-4">
           <div role="tablist" aria-label="Bag and wishlist" className="flex rounded-full bg-white p-1 ring-1 ring-pink">
             {(["bag", "wishlist"] as const).map((t) => (
               <button
