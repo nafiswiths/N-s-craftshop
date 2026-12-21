@@ -20,7 +20,7 @@ export function Footer() {
   ].filter(Boolean) as { href: string; label: string; icon: React.ReactNode; name: string }[];
 
   return (
-    <footer className="scallop-top relative z-10 mt-16 bg-pink-soft pb-28 pt-12 md:pb-10">
+    <footer className="scallop-top lace-bg relative z-10 mt-16 pb-28 pt-12 md:pb-10">
       <div className="mx-auto grid max-w-6xl gap-8 px-5 md:grid-cols-3">
         <div>
           <div className="flex items-center gap-2">

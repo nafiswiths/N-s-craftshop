@@ -121,9 +121,7 @@ export function Drawer() {
 function Empty({ title, text, action, onAction }: { title: string; text: string; action: string; onAction: () => void }) {
   return (
     <div className="flex flex-col items-center gap-2 py-10 text-center">
-      <div className="polka polka-soft flex h-52 w-52 items-center justify-center rounded-full ring-1 ring-pink">
-        <SleepingCat size={170} />
-      </div>
+      <SleepingCat size={180} />
       <p className="font-display text-2xl italic">{title}</p>
       <p className="max-w-[16rem] text-sm text-plum-soft">{text}</p>
       <a href="/#shop" onClick={onAction} className="btn-primary mt-2 inline-flex min-h-11 items-center rounded-full px-5 font-bold">{action}</a>

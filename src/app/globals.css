@@ -87,10 +87,6 @@ body {
 .polka-soft { --dot: rgba(244, 166, 192, 0.35); }
 /* bold accent — use rarely */
 .polka-plum { --dot: #6b3a57; --polka-bg: #fdeef3; --r: 3px; }
-/* very soft, around the hero cameo (dot opacity ~0.2) */
-.polka-hero { --dot: rgba(244, 166, 192, 0.2); --polka-bg: transparent; }
-/* custom-order band: gentle pink dots; its text sits on a white card */
-.polka-band { --dot: rgba(244, 166, 192, 0.45); --polka-bg: #fdeef3; }
 /* white dots on the pink bar */
 .polka-white { --dot: rgba(255, 255, 255, 0.7); --polka-bg: var(--color-pink); }
 
@@ -218,6 +214,17 @@ body {
 }
 
 /* ---------- reduced motion: turn everything off ---------- */
+/* ---------- kitties (idle loops; paused off-screen via .kitty-paused) ---------- */
+@keyframes kitty-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+@keyframes kitty-swish { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+@keyframes kitty-z { 0% { opacity: 0; transform: translate(0, 4px) scale(.7); } 25% { opacity: .9; } 100% { opacity: 0; transform: translate(6px, -14px) scale(1.1); } }
+@keyframes kitty-thread { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(12deg); } }
+.kitty-breathe { transform-box: fill-box; transform-origin: 50% 100%; animation: kitty-breathe 3.6s ease-in-out infinite; }
+.kitty-swish { transform-box: view-box; animation: kitty-swish 3.2s ease-in-out infinite; }
+.kitty-z { transform-box: fill-box; animation: kitty-z 2.8s ease-out infinite; }
+.kitty-thread { transform-box: view-box; animation: kitty-thread 1.6s ease-in-out infinite; }
+.kitty-paused, .kitty-paused * { animation-play-state: paused !important; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
