@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import { useShop } from "@/lib/store";
-import { SleepingCat } from "../art/Cats";
+import { Yarn } from "../mochi/MochiArt";
 import { Bow, GoldDivider, Rose } from "../art/Ornaments";
 import { FadeUp } from "../fx/FadeUp";
 
@@ -21,7 +21,7 @@ export function About() {
         </div>
         <div className="mt-6 flex items-end justify-center gap-2" aria-hidden="true">
           <Rose size={34} />
-          <SleepingCat size={130} />
+          <svg viewBox="0 0 40 36" width={70} height={63} overflow="visible"><Yarn x={20} y={18} r={11} /></svg>
           <Rose size={34} color="#DCCFF5" />
         </div>
       </FadeUp>

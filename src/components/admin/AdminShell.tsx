@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { api, isDemo } from "@/lib/api";
-import { SleepingCat } from "../art/Cats";
 import { Wordmark } from "../layout/Header";
 
 const NAV = [
@@ -45,7 +44,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   if (!admin) {
     return (
       <div className="flex min-h-dvh flex-col items-center justify-center gap-2" aria-busy="true">
-        <SleepingCat size={160} />
+        <span className="h-8 w-8 animate-spin rounded-full border-4 border-pink border-t-rose" aria-hidden="true" />
         <p className="text-sm text-plum-soft">Checking your login…</p>
       </div>
     );
@@ -116,7 +115,6 @@ export function Panel({ children, className = "" }: { children: ReactNode; class
 export function EmptyState({ text }: { text: string }) {
   return (
     <div className="flex flex-col items-center gap-2 py-10 text-center">
-      <SleepingCat size={150} />
       <p className="text-sm text-plum-soft">{text}</p>
     </div>
   );

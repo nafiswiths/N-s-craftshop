@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CatFace, PawPrint } from "../art/Cats";
+import { PawPrint } from "../art/Cats";
 import { Sparkle } from "../art/Ornaments";
 
 // deterministic pseudo-random so server and client agree
@@ -21,7 +21,7 @@ function Petal({ color }: { color: string }) {
   );
 }
 
-/** Fixed, non-interactive background: falling petals, twinkling sparkles, drifting cat faces and paws. */
+/** Fixed, non-interactive background: falling petals, twinkling sparkles and a few drifting paws. */
 export function Ambient() {
   const [on, setOn] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -40,15 +40,14 @@ export function Ambient() {
 
   return (
     <div className="fx-layer pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-      {/* drifting cats & paws (static when reduced motion) */}
+      {/* a few drifting paws (static when reduced motion) */}
       {Array.from({ length: 10 }).map((_, i) => {
         const left = rand(i + 1) * 96;
         const top = rand(i + 21) * 92;
         const size = 26 + rand(i + 41) * 30;
         const style = { left: `${left}%`, top: `${top}%`, opacity: 0.13, ["--dur" as string]: `${18 + rand(i + 61) * 16}s`, animationDelay: `-${rand(i + 81) * 20}s` };
-        return i % 2 === 0 ? (
-          <CatFace key={`c${i}`} size={size} color={i % 4 === 0 ? "#E98FB3" : "#B9A4E6"} className={on ? "anim-drift absolute" : "absolute"} style={style} />
-        ) : (
+        if (i % 2 === 0) return null;
+        return (
           <PawPrint key={`p${i}`} size={size * 0.8} color={i % 3 === 0 ? "#8FD3B9" : "#E98FB3"} className={on ? "anim-drift absolute" : "absolute"} style={{ ...style, transform: `rotate(${rand(i) * 60 - 30}deg)` }} />
         );
       })}

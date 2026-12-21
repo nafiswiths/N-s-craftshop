@@ -3,8 +3,7 @@
 import { useState } from "react";
 import { api } from "@/lib/api";
 import { friendlyError, normalizePhone } from "@/lib/format";
-import { CatLogo } from "../art/Cats";
-import { GoldDivider } from "../art/Ornaments";
+import { GoldDivider, Bow } from "../art/Ornaments";
 import { FadeUp } from "../fx/FadeUp";
 import { Field, inputClass } from "../ui/Field";
 import { useToast } from "../ui/Toast";
@@ -58,7 +57,7 @@ export function CustomOrderForm() {
           </div>
           {sent ? (
             <div className="flex flex-col items-center justify-center gap-2 rounded-3xl bg-white p-6 text-center ring-1 ring-pink" role="status">
-              <CatLogo size={72} />
+              <Bow size={72} />
               <p className="font-display text-3xl italic">Thank you!</p>
               <p className="text-sm text-plum-soft">Your idea is safe with us. We&apos;ll reach out on WhatsApp soon.</p>
               <button type="button" onClick={() => { setSent(false); setF({ ...f, idea: "" }); }} className="mt-2 min-h-11 rounded-full px-5 font-bold ring-1 ring-pink hover:bg-pink-soft">Send another idea</button>

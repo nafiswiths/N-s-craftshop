@@ -6,8 +6,8 @@ import { api } from "@/lib/api";
 import { useShop } from "@/lib/store";
 import { friendlyError, normalizePhone, taka } from "@/lib/format";
 import type { CustomerInput, Zone } from "@/lib/types";
-import { CatLogo } from "../art/Cats";
-import { Bow, Sparkle } from "../art/Ornaments";
+import { MochiCat } from "../mochi/MochiCat";
+import { Sparkle } from "../art/Ornaments";
 import { ProductImage } from "../shop/ProductImage";
 import { Field } from "../ui/Field";
 import { CheckIcon, CopyIcon } from "../ui/Icons";
@@ -118,12 +118,9 @@ export function Checkout() {
             <motion.div key="ok" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="relative overflow-hidden p-6 text-center sm:p-10">
               <div className="absolute right-3 top-3"><CloseButton onClick={close} /></div>
               <div className="relative mx-auto mb-2 w-fit">
-                <motion.div initial={{ rotate: -20, scale: 0 }} animate={{ rotate: 0, scale: 1 }} transition={{ type: "spring", stiffness: 260, damping: 14 }}>
-                  <CatLogo size={96} />
-                </motion.div>
+                <MochiCat pose="sit" hop size={124} label="Mochi the cat, hopping with joy" />
                 <Sparkle className="anim-twinkle absolute -left-4 top-0" size={18} />
                 <Sparkle className="anim-twinkle absolute -right-3 top-6" size={14} style={{ animationDelay: "-1s" }} />
-                <Bow size={40} className="absolute -bottom-2 left-1/2 -translate-x-1/2" />
               </div>
               <p className="font-script text-3xl text-rose">thank you!</p>
               <h2 id="co-title" className="text-4xl">Your order is placed</h2>

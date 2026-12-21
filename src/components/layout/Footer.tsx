@@ -5,6 +5,7 @@ import { useShop } from "@/lib/store";
 import { waLink } from "@/lib/format";
 import { PawPrint } from "../art/Cats";
 import { Wordmark } from "./Header";
+import { MochiCat } from "../mochi/MochiCat";
 import { FacebookIcon, InstagramIcon, LockIcon, MailIcon, PhoneIcon, WhatsAppIcon } from "../ui/Icons";
 import { NAV } from "./Header";
 
@@ -28,6 +29,7 @@ export function Footer() {
           </div>
           <p className="mt-3 max-w-xs text-sm text-plum-soft">Handmade crochet, paintings and tiny treasures, made slowly with love (and supervised by cats).</p>
           <p className="mt-2 font-script text-2xl text-rose">made by hand, with heart</p>
+          <MochiCat pose="loaf" yarn size={150} className="mt-3" label="Mochi the cat, napping next to her yarn ball" />
         </div>
         <nav aria-label="Footer">
           <h2 className="text-xl">Explore</h2>

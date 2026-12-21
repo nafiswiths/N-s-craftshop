@@ -5,7 +5,8 @@ import { useMemo, useState } from "react";
 import { useShop } from "@/lib/store";
 import { categoryLabel, sortCategories } from "@/lib/format";
 import type { Product } from "@/lib/types";
-import { SleepingCat } from "../art/Cats";
+import { Yarn } from "../mochi/MochiArt";
+import { MochiCat } from "../mochi/MochiCat";
 import { GoldDivider } from "../art/Ornaments";
 import { FadeUp } from "../fx/FadeUp";
 import { ProductCard, ProductCardSkeleton } from "./ProductCard";
@@ -34,6 +35,9 @@ export function Shop() {
   return (
     <section id="shop" aria-labelledby="shop-title" className="relative z-10 mx-auto max-w-6xl scroll-mt-24 px-3 py-14 sm:px-5">
       <FadeUp className="text-center">
+        <div className="flex justify-center">
+          <MochiCat pose="peek" size={84} className="-mb-1" label="Mochi the cat, peeking at the collection" />
+        </div>
         <p className="font-script text-3xl text-rose">little handmade things</p>
         <h2 id="shop-title" className="text-4xl sm:text-5xl">The Collection</h2>
         <GoldDivider className="mt-3" />
@@ -76,7 +80,7 @@ export function Shop() {
 
       {productsError ? (
         <div className="mt-10 flex flex-col items-center gap-3 text-center">
-          <SleepingCat size={180} />
+          <YarnArt />
           <p className="font-semibold">{productsError}</p>
           <button type="button" onClick={reloadProducts} className="btn-primary min-h-11 rounded-full px-6 font-bold">Try again</button>
         </div>
@@ -86,9 +90,9 @@ export function Shop() {
         </div>
       ) : list.length === 0 ? (
         <div className="mt-10 flex flex-col items-center gap-2 text-center">
-          <SleepingCat size={200} />
+          <YarnArt />
           <p className="font-display text-2xl italic">Nothing here yet…</p>
-          <p className="text-sm text-plum-soft">The cat is napping on this shelf. New pieces are coming soon!</p>
+          <p className="text-sm text-plum-soft">New pieces are on the way. Check back soon!</p>
         </div>
       ) : (
         <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
@@ -100,5 +104,14 @@ export function Shop() {
         </ul>
       )}
     </section>
+  );
+}
+
+/** Non-cat empty-state picture: a pink yarn ball with sparkles. */
+function YarnArt() {
+  return (
+    <svg viewBox="0 0 60 50" width={150} height={125} aria-hidden="true" overflow="visible">
+      <Yarn x={30} y={26} r={16} />
+    </svg>
   );
 }

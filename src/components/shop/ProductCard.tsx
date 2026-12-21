@@ -4,7 +4,6 @@ import { useRef } from "react";
 import { useShop } from "@/lib/store";
 import { taka } from "@/lib/format";
 import type { Product } from "@/lib/types";
-import { CatEars } from "../art/Cats";
 import { BagIcon } from "../ui/Icons";
 import { Badges } from "./Badges";
 import { ProductImage } from "./ProductImage";
@@ -17,7 +16,6 @@ export function ProductCard({ p }: { p: Product }) {
 
   return (
     <article className="group relative pt-5">
-      <CatEars className="absolute left-1/2 top-1 z-0 w-28 -translate-x-1/2 translate-y-6 transition-transform duration-300 ease-out group-hover:translate-y-0 group-focus-within:translate-y-0 motion-reduce:hidden" />
       <div className="card-frame relative z-10 flex h-full flex-col overflow-hidden rounded-[1.75rem] transition duration-300 group-hover:-translate-y-1.5 group-hover:shadow-[var(--shadow-lift)] motion-reduce:transform-none">
         <div ref={imgRef} className="relative aspect-square overflow-hidden rounded-t-[1.6rem] bg-pink-soft">
           <button

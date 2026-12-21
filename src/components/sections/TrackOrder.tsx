@@ -6,7 +6,6 @@ import { useEffect, useRef, useState } from "react";
 import { api } from "@/lib/api";
 import { formatDate, friendlyError, normalizePhone, STATUS_LABELS, STATUS_STEPS } from "@/lib/format";
 import type { TrackResult } from "@/lib/types";
-import { CatLogo, SleepingCat } from "../art/Cats";
 import { GoldDivider } from "../art/Ornaments";
 import { Field } from "../ui/Field";
 
@@ -86,7 +85,6 @@ export function TrackOrder() {
       <div aria-live="polite">
         {result === null && (
           <div className="mt-10 flex flex-col items-center gap-2 text-center">
-            <SleepingCat size={180} />
             <p className="font-display text-2xl italic">We couldn&apos;t find that order</p>
             <p className="max-w-sm text-sm text-plum-soft">Please check the code and use the same phone number you used at checkout.</p>
           </div>
@@ -95,7 +93,6 @@ export function TrackOrder() {
         {result && (
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="card-frame mt-8 rounded-[2rem] p-5 sm:p-7">
             <div className="flex items-center gap-3">
-              <CatLogo size={44} />
               <div>
                 <p className="font-mono text-lg font-bold">{code.trim().toUpperCase()}</p>
                 <p className="text-xs text-plum-soft">Placed {formatDate(result.created_at)} · updated {formatDate(result.updated_at)}</p>
