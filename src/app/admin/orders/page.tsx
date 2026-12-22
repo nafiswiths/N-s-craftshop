@@ -183,7 +183,7 @@ function OrderDetail({ order, onClose, onChange }: { order: Order | null; onClos
             {o.note && <p className="mt-2 rounded-2xl bg-white p-2 text-sm"><b>Note:</b> {o.note}</p>}
             <div className="mt-3 grid grid-cols-3 gap-2">
               <a href={`tel:${o.phone}`} className="inline-flex min-h-11 items-center justify-center gap-1 rounded-full bg-white text-sm font-bold ring-1 ring-pink hover:bg-pink-soft"><PhoneIcon size={18} /> Call</a>
-              <a href={waLink(o.phone, `Hi ${o.customer_name}! This is nspxce_ about your order ${o.code} 🎀`)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center gap-1 rounded-full bg-mint text-sm font-bold ring-1 ring-mint-deep"><WhatsAppIcon size={18} /> WhatsApp</a>
+              <a href={waLink(o.phone, `Hi ${o.customer_name}! This is nspace_ about your order ${o.code} 🎀`)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center gap-1 rounded-full bg-mint text-sm font-bold ring-1 ring-mint-deep"><WhatsAppIcon size={18} /> WhatsApp</a>
               <button type="button" onClick={copyAddress} className="inline-flex min-h-11 items-center justify-center gap-1 rounded-full bg-white text-sm font-bold ring-1 ring-pink hover:bg-pink-soft"><CopyIcon /> Address</button>
             </div>
           </div>

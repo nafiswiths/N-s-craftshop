@@ -55,7 +55,7 @@ export function Footer() {
       </div>
       <div className="mx-auto mt-8 flex max-w-6xl flex-col items-center gap-2 px-5 text-xs text-plum-soft sm:flex-row sm:justify-between">
         <p className="flex items-center gap-2">
-          <PawPrint size={16} color="#E98FB3" /> © {new Date().getFullYear()} nspxce_ · Cash on delivery across Bangladesh <PawPrint size={16} color="#E98FB3" />
+          <PawPrint size={16} color="#E98FB3" /> © {new Date().getFullYear()} nspace_ · Cash on delivery across Bangladesh <PawPrint size={16} color="#E98FB3" />
         </p>
         <Link href="/admin/login" className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white/80 px-3 font-semibold ring-1 ring-pink hover:bg-white hover:text-plum">
           <LockIcon size={14} /> Admin login

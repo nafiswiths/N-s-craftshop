@@ -17,11 +17,27 @@ export const NAV = [
   { href: "/#faq", label: "FAQ" },
 ];
 
+/** Header logo: a sewn fabric tag (pink label with white stitching). */
 export function Logo({ className = "" }: { className?: string }) {
   return (
-    <Link href="/" className={`flex items-center rounded-full ${className}`} aria-label="nspxce_ home">
-      <Wordmark className="text-[1.75rem]" />
+    <Link href="/" className={`logo-tag shrink-0 ${className}`} aria-label="nspace_ home">
+      nspace_
     </Link>
+  );
+}
+
+/** Thin pink line with tiny hearts every 80px, drawn as an SVG pattern. */
+function HeartDivider() {
+  return (
+    <svg className="block h-3 w-full" aria-hidden="true">
+      <defs>
+        <pattern id="heart-line" width="80" height="12" patternUnits="userSpaceOnUse" x="-40">
+          <path d="M0 6.5 H31 M49 6.5 H80" stroke="#f4c3d4" strokeWidth="1" />
+          <path d="M40 10.6 C35.6 7.6 34.6 5.6 35.1 4 C35.6 2.3 38 1.9 40 3.9 C42 1.9 44.4 2.3 44.9 4 C45.4 5.6 44.4 7.6 40 10.6 Z" fill="#f4a6c0" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="12" fill="url(#heart-line)" />
+    </svg>
   );
 }
 
@@ -29,7 +45,7 @@ export function Logo({ className = "" }: { className?: string }) {
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
     <span className={`font-display font-medium italic leading-none tracking-[-0.02em] ${className}`}>
-      nspxce<span className="text-rose">_</span>
+      nspace<span className="text-rose">_</span>
     </span>
   );
 }
@@ -59,7 +75,7 @@ export function Header() {
   return (
     <>
       <header className="sticky top-0 z-30">
-        <div className="scallop-dots polka polka-white polka-follow pb-3">
+        <div className="bg-cream/95 backdrop-blur-sm">
           <div className="mx-auto flex max-w-6xl items-center gap-2 px-3 py-2 sm:px-5">
             <button type="button" className={`${iconBtn} md:hidden`} aria-label="Open menu" onClick={() => setMenu(true)}>
               <MenuIcon />
@@ -101,6 +117,9 @@ export function Header() {
                 <CountBadge n={cartCount} bump={bump} />
               </button>
             </div>
+          </div>
+          <div className="mx-auto max-w-6xl px-3 pb-1 sm:px-5">
+            <HeartDivider />
           </div>
         </div>
       </header>

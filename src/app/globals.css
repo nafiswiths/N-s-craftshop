@@ -89,12 +89,6 @@ body {
 .polka-plum { --dot: #6b3a57; --polka-bg: #fdeef3; --r: 3px; }
 /* white dots on the pink bar */
 .polka-white { --dot: rgba(255, 255, 255, 0.7); --polka-bg: var(--color-pink); }
-/* continue the dot grid of the element above (the announcement bar) */
-.polka-follow {
-  background-position:
-    0 calc(0px - var(--bar-h, 0px)),
-    calc(var(--size) / 2) calc(var(--size) / 2 - var(--bar-h, 0px));
-}
 
 /* scalloped bottom edge */
 .scallop-bottom {
@@ -105,13 +99,38 @@ body {
 }
 
 /* scalloped top edge */
-/* scallops sized to the 28px polka grid: each bump holds one whole dot */
-.scallop-dots {
-  --s: 14px;
-  mask:
-    linear-gradient(#000 0 0) top / 100% calc(100% - var(--s)) no-repeat,
-    radial-gradient(calc(var(--s) * 1.02) at 50% 0, #000 98%, #0000) 0 100% / calc(2 * var(--s)) var(--s) repeat-x;
+/* announcement bar: small white dots on pink (the only polka at the top) */
+.announce-dots {
+  background-color: #f6bfd2;
+  background-image: radial-gradient(circle, #fff 2.6px, transparent 3px), radial-gradient(circle, #fff 2.6px, transparent 3px);
+  background-size: 18px 18px;
+  background-position: 0 0, 9px 9px;
 }
+
+/* logo: a sewn fabric tag */
+.logo-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+  background: #e0709a;
+  padding: 6px 14px;
+  color: #fff;
+  font-family: var(--font-quicksand), "Quicksand", var(--font-sans);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+.logo-tag::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1.5px dashed #fff;
+  border-radius: 4px;
+  pointer-events: none;
+}
+@media (min-width: 768px) { .logo-tag { font-size: 20px; } }
 
 .scallop-top {
   --s: 18px;

@@ -14,7 +14,7 @@ export function About() {
       <FadeUp className="card-frame relative rounded-[2.5rem] px-6 pb-8 pt-12 text-center sm:px-12">
         <Bow size={70} className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2" />
         <p className="font-script text-3xl text-rose">hello, lovely</p>
-        <h2 id="about-title" className="text-4xl sm:text-5xl">About nspxce_</h2>
+        <h2 id="about-title" className="text-4xl sm:text-5xl">About nspace_</h2>
         <GoldDivider className="mt-2" />
         <div className="mx-auto mt-5 max-w-2xl space-y-3 text-left leading-relaxed sm:text-center">
           {settings.about.split(/\n+/).filter(Boolean).map((para, i) => <p key={i}>{para}</p>)}

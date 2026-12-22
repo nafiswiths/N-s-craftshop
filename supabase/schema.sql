@@ -1,5 +1,5 @@
 -- =====================================================================
---  nspxce_  ·  Supabase schema
+--  nspace_  ·  Supabase schema
 --  Run this whole file once in Supabase → SQL Editor → New query → Run.
 --  It is safe to run again (idempotent): it will not duplicate seed data.
 -- =====================================================================
@@ -410,7 +410,7 @@ insert into public.settings (id, data) values (1, $json$
     "instagram": "https://instagram.com/",
     "facebook": "https://facebook.com/"
   },
-  "about": "Hi, I'm the hands behind nspxce_. Every plushie, bouquet, painting and bow here is made slowly, one at a time, at my little desk in Chattogram (usually with a cat sitting on the yarn). I love soft colours, tiny details and making gifts that feel like a hug.\n\nIf you have something special in mind, a pet portrait, a bouquet in your favourite colours or a gift set for someone you love, send me a custom request and we'll make it together.",
+  "about": "Hi, I'm the hands behind nspace_. Every plushie, bouquet, painting and bow here is made slowly, one at a time, at my little desk in Chattogram (usually with a cat sitting on the yarn). I love soft colours, tiny details and making gifts that feel like a hug.\n\nIf you have something special in mind, a pet portrait, a bouquet in your favourite colours or a gift set for someone you love, send me a custom request and we'll make it together.",
   "faq": [
     {"q": "How do I pay?", "a": "Cash on delivery only. You pay the delivery person when your parcel arrives."},
     {"q": "How long does delivery take?", "a": "Ready-made pieces ship in 2–4 days. Inside Chattogram usually arrives in 1–2 days after shipping, outside Chattogram in 2–4 days."},

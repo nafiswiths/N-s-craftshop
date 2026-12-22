@@ -1,4 +1,4 @@
-# nspxce_ 🎀
+# nspace_ 🎀
 
 **Version 2.0.0**: customer sign-in with Google, polka-dot styling, #FAE6E7 background. Version 1 is tagged `v1.0.0`.
 
@@ -52,7 +52,7 @@ Only users listed in `admins` can see orders or change products, requests and se
 Anyone can browse, but customers must **sign in with Google to place an order**. Admin access is unaffected: a Google user is just a customer unless they are in `admins`.
 
 1. **Keep sign-ups ON.** In **Authentication → Sign In / Providers → User Signups**, leave **Allow new users to sign up** switched on. Otherwise new customers can't create an account with Google. This is safe: only users in `admins` can manage the shop.
-2. **Create a Google OAuth client.** Go to <https://console.cloud.google.com> → create a project → **APIs & Services → OAuth consent screen**: choose *External*, fill in the app name (nspxce_), support email and logo, then **Publish app**. Next, **Credentials → Create credentials → OAuth client ID → Web application**:
+2. **Create a Google OAuth client.** Go to <https://console.cloud.google.com> → create a project → **APIs & Services → OAuth consent screen**: choose *External*, fill in the app name (nspace_), support email and logo, then **Publish app**. Next, **Credentials → Create credentials → OAuth client ID → Web application**:
    - *Authorized JavaScript origins*: `https://nspxce.vercel.app`
    - *Authorized redirect URIs*: `https://<your-project-ref>.supabase.co/auth/v1/callback` (copy it from the Google provider page in Supabase)
 3. **Turn on Google in Supabase.** In **Authentication → Sign In / Providers → Google**, switch it on, paste the **Client ID** and **Client Secret**, and save.

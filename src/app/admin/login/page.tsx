@@ -36,7 +36,7 @@ export default function LoginPage() {
         </Cameo>
         <form onSubmit={submit} className="card-frame grid gap-3 rounded-[2rem] p-6 pt-14">
           <h1 className="text-center text-4xl">Welcome back</h1>
-          <p className="text-center text-sm text-plum-soft">Sign in to manage nspxce_</p>
+          <p className="text-center text-sm text-plum-soft">Sign in to manage nspace_</p>
           {isDemo && <p className="rounded-2xl bg-lavender p-3 text-xs font-semibold">Demo mode: use any email with the password <b>demo</b>.</p>}
           <Field label="Email" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
           <Field label="Password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />

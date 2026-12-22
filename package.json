@@ -1,6 +1,6 @@
 {
-  "name": "nspxce",
-  "version": "2.1.1",
+  "name": "nspace",
+  "version": "2.2.0",
   "private": true,
   "scripts": {
     "dev": "next dev",

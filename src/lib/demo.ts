@@ -161,7 +161,7 @@ export const demo = {
   async signIn(email: string, password: string) {
     await wait(400);
     if (password !== "demo") throw new Error("Demo mode: use any email with the password “demo”.");
-    localStorage.setItem(K.admin, email || "demo@nspxce");
+    localStorage.setItem(K.admin, email || "demo@nspace");
   },
   async signOut() {
     localStorage.removeItem(K.admin);

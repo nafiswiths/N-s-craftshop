@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "nspxce_ · handmade crochet, paintings and gifts";
+export const alt = "nspace_ · handmade crochet, paintings and gifts";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -16,7 +16,7 @@ export default function OG() {
             <ellipse cx="18" cy="41" rx="4" ry="2.6" fill="#F7C6D9" />
             <ellipse cx="46" cy="41" rx="4" ry="2.6" fill="#F7C6D9" />
           </svg>
-          <div style={{ fontSize: 110, fontStyle: "italic", color: "#4A2340", marginTop: 10 }}>nspxce_</div>
+          <div style={{ fontSize: 110, fontStyle: "italic", color: "#4A2340", marginTop: 10 }}>nspace_</div>
           <div style={{ fontSize: 36, color: "#7A4F6C" }}>handmade crochet · paintings · gifts</div>
         </div>
       </div>

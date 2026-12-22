@@ -1,4 +1,4 @@
-/* Original cat illustrations for nspxce_. All hand-written SVG. */
+/* Original cat illustrations for nspace_. All hand-written SVG. */
 import { useId } from "react";
 
 const PLUM = "#4A2340";

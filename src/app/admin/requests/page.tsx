@@ -71,7 +71,7 @@ export default function RequestsPage() {
                   <button type="button" onClick={() => toggle(r.id, !r.done)} className="inline-flex min-h-11 items-center gap-1 rounded-full bg-white px-4 text-sm font-bold ring-1 ring-pink hover:bg-pink-soft">
                     <CheckIcon /> {r.done ? "Reopen" : "Mark done"}
                   </button>
-                  <a href={waLink(r.phone, `Hi ${r.name}! This is nspxce_ about your custom order idea 🎀`)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 rounded-full bg-mint px-4 text-sm font-bold ring-1 ring-mint-deep">
+                  <a href={waLink(r.phone, `Hi ${r.name}! This is nspace_ about your custom order idea 🎀`)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 rounded-full bg-mint px-4 text-sm font-bold ring-1 ring-mint-deep">
                     <WhatsAppIcon size={18} /> WhatsApp
                   </a>
                   <button type="button" onClick={() => remove(r.id)} aria-label={`Delete request from ${r.name}`} className="ml-auto inline-flex h-11 w-11 items-center justify-center rounded-full text-danger ring-1 ring-danger/30 hover:bg-[#ffe6ec]">
